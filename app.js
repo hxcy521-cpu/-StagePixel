@@ -227,9 +227,9 @@ function maskText(o) { const m=o.mask;if(m.empty)return 'LED 可见 MASK：等�
 function copyOne(o) { copyText(`${o.name}\n换算基准: ${fitBasisLabel()}\n控台 PIP: X ${o.x}px / Y ${o.y}px / W ${o.w}px / H ${o.h}px\n输入源裁切: X ${o.crop.x}px / Y ${o.crop.y}px / W ${o.crop.w}px / H ${o.crop.h}px\n${maskText(o)}`); }
 function exportText() { const c=config(), list=routes(c),g=canvasGeometry(c,list); return readPips().map(p=>outputForPip(p,c,g)).filter(o=>!o.hidden).map(o=>`${o.name}\t基准: ${fitBasisLabel()}\tPIP: X ${o.x}\tY ${o.y}\tW ${o.w}\tH ${o.h}\t源裁切: X ${o.crop.x}\tY ${o.crop.y}\tW ${o.crop.w}\tH ${o.crop.h}\t${maskText(o)}`).join('\n'); }
 function currentPreset() { return { name:`LED ${$('led-width').value}×${$('led-height').value}m`, fields:Object.fromEntries(fields.map(id=>[id,$(id).value])), routes:routes(config()).map(row=>({w:row.w,h:row.h})), pips:readPips() }; }
-function savedPresets() { try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch{return[]} }
-function renderPresets() { const all=savedPresets(),el=$('preset-list'); el.innerHTML=all.length?all.map((p,i)=>`<div class="preset-item"><strong>${escapeHtml(p.name)}</strong><button data-load="${i}">载入</button><button class="delete" data-delete="${i}">删除</button></div>`).join(''):'<p class="empty-state">尚未保存方案。</p>'; el.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>loadPreset(all[b.dataset.load])));el.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{all.splice(b.dataset.delete,1);localStorage.setItem(STORAGE_KEY,JSON.stringify(all));renderPresets();})); }
-function savePreset() { const p=currentPreset(); const name=window.prompt('方案名称：',p.name); if(!name)return; p.name=name; const all=savedPresets(); all.push(p);localStorage.setItem(STORAGE_KEY,JSON.stringify(all));renderPresets(); }
+function savedPresets() { return stagePresets.list(STORAGE_KEY); }
+function renderPresets() { const all=savedPresets(),el=$('preset-list'); el.innerHTML=all.length?all.map((p,i)=>`<div class="preset-item"><strong>${escapeHtml(stagePresets.label(p))}</strong><button data-load="${i}">载入</button><button class="delete" data-delete="${i}">删除</button></div>`).join(''):'<p class="empty-state">尚未保存方案。</p>'; el.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>loadPreset(all[b.dataset.load])));el.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{stagePresets.remove(all[b.dataset.delete]);renderPresets();})); }
+function savePreset() { const p=currentPreset(); const name=window.prompt('方案名称：',p.name); if(!name)return; p.name=name; stagePresets.add(STORAGE_KEY,p);renderPresets(); }
 function loadPreset(p) { $('pip-fit-basis').value='auto';Object.entries(p.fields||{}).forEach(([id,value])=>{if($(id))$(id).value=value}); routeOverrides=Object.fromEntries((p.routes||[]).map((route,i)=>[i,route])); routesExpanded=true; renderRouteOverrides(config()); $('pip-list').innerHTML='';defaultPipsInitialized=true;(p.pips||[]).forEach(addPip);if(!p.pips?.length)addPip({name:'PIP 1',mode:'center',targetRatio:16/9});render(); }
 fields.forEach(id=>{ const input=$(id); const update=()=>{ if(['output-cols','output-rows','route-width','route-height'].includes(id)) renderRouteOverrides(config()); if(['led-width','led-height'].includes(id))initializeDefaultPipsWhenReady(); render(); }; input.addEventListener('input',update); input.addEventListener('change',update); });
 $('toggle-routes').addEventListener('click',()=>{routesExpanded=!routesExpanded;renderRouteOverrides(config());}); $('add-pip').addEventListener('click',()=>addPip({name:`PIP ${document.querySelectorAll('.pip-card').length+1}`,mode:'center',targetRatio:16/9})); const copyAllButton=$('copy-all'); if(copyAllButton)copyAllButton.addEventListener('click',()=>copyText(exportText())); $('save-preset').addEventListener('click',savePreset);
@@ -265,3 +265,9 @@ $('pip-quick-preview-viewport').addEventListener('pointercancel',endPipQuickPoin
 let screenResizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(screenResizeTimer);screenResizeTimer=setTimeout(()=>{render();if(pipQuickOpen)requestAnimationFrame(fitPipQuickPreview);},80);});
 renderRouteOverrides(config()); addPip(defaultPipForRatio('16:9',16/9)); addPip(defaultPipForRatio('4:3',4/3,{hidden:true,collapsed:true})); renderPresets();
+
+window.addEventListener('stage-theme',()=>{
+  if ($('pip-page').hidden) return;
+  const c=config(), list=routes(c), g=canvasGeometry(c,list);
+  renderScreen(readPips().map(p=>outputForPip(p,c,g)),c,g,list);
+});

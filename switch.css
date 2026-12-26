@@ -1,0 +1,9 @@
+.stage-head{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.stage-head .app-tabs{margin:0;min-width:0}
+#theme-switch{margin-left:auto;flex:none;border:1px solid var(--line);color:var(--accent);background:var(--surface);min-height:44px;min-width:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:750;padding:0 12px;touch-action:manipulation}
+#theme-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+@media(max-width:640px){.stage-head{margin-bottom:12px}.stage-head .app-tab{min-height:44px;padding-inline:2px;white-space:nowrap}}
+@media(max-width:359px){#theme-switch span{display:none}#theme-switch{padding:0}}
+.hero>div,.layer-hero>div{min-width:0;max-width:100%}
+@media(max-width:640px){.app-shell .hero-copy{white-space:normal;overflow-wrap:anywhere}}

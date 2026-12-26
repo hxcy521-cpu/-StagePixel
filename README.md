@@ -1,8 +1,7 @@
-# StagePixel · 舞台像素
+# StagePixel · 舞台像素 v36
 
-专业 LED、PIP、Layer 映射与裁切换算工具 · By_印象视界_Hxcy521
+[打开换算器](https://hxcy521-cpu.github.io/-StagePixel/) · [打开深色模式](https://hxcy521-cpu.github.io/-StagePixel/preview/)
 
-- [v35 正式版](https://hxcy521-cpu.github.io/-StagePixel/)
-- [方案 A 深色预览版](https://hxcy521-cpu.github.io/-StagePixel/preview/)
+右上角切换主题，保留当前输入。原两版方案在同一浏览器下合并展示，历史深色方案标注「方案 A」。PIP 与 Layer 独立换算。首次联网打开完成缓存后可离线使用。
 
-两个版本使用独立的本机方案和离线缓存。首次使用需分别联网打开。也可以下载仓库并解压，在浏览器中打开对应目录的 index.html。
+By_印象视界_Hxcy521

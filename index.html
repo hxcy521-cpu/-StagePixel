@@ -5,14 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="LED 屏幕与控台 PIP 窗口比例换算器" />
     <title>LED PIP 换算器</title>
-    <link rel="stylesheet" href="./styles.css?v=49" />
+    <script src="./theme.js?v=36"></script>
+    <link rel="stylesheet" href="./styles.css?v=36" />
+    <link rel="stylesheet" id="dark-css" href="./dark.css?v=36" media="not all" />
+    <script>if(stageTheme.initialDark) document.getElementById('dark-css').media='all';</script>
+    <link rel="stylesheet" href="./switch.css?v=36" />
   </head>
   <body>
     <main class="app-shell">
-      <nav class="app-tabs" aria-label="功能切换" role="tablist">
+      <div class="stage-head"><nav class="app-tabs" aria-label="功能切换" role="tablist">
         <button class="app-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="pip-page" data-page-target="pip">PIP 换算器</button>
         <button class="app-tab" type="button" role="tab" aria-selected="false" aria-controls="layer-page" data-page-target="layer">Layer 画布</button>
       </nav>
+      <button type="button" id="theme-switch" aria-label="深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g>
+        </svg><span>深色</span>
+      </button></div>
       <section id="pip-page" class="app-page" role="tabpanel">
       <header class="hero">
         <div>
@@ -280,8 +290,8 @@
       </div>
     </template>
     <script src="./pixel-math.js?v=33"></script>
-    <script src="./app.js?v=33"></script>
-    <script src="./layer.js?v=52"></script>
+    <script src="./app.js?v=36"></script>
+    <script src="./layer.js?v=36"></script>
     <script>
       (() => {
         const tabs = document.querySelectorAll('[data-page-target]');
